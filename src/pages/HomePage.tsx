@@ -188,6 +188,34 @@ export function HomePage() {
           once: true,
         },
       });
+
+      gsap.from('[data-gsap="collage-item"]', {
+        y: 24,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.12,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap="collage-grid"]',
+          start: 'top 88%',
+          once: true,
+        },
+      });
+
+      gsap.from('[data-gsap="trust-card"]', {
+        y: 20,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.09,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '[data-gsap="trust-grid"]',
+          start: 'top 88%',
+          once: true,
+        },
+      });
     }, pageRef);
 
     return () => ctx.revert();
@@ -496,8 +524,8 @@ export function HomePage() {
                       <div className="space-y-2">
                         <h3
                           className={`font-display text-4xl sm:text-5xl font-bold leading-none transition-colors ${isActive
-                              ? 'text-[#F3F1EC]'
-                              : 'text-[#F3F1EC]/55 group-hover:text-[#F3F1EC]'
+                            ? 'text-[#F3F1EC]'
+                            : 'text-[#F3F1EC]/55 group-hover:text-[#F3F1EC]'
                             }`}
                         >
                           {service.name}
@@ -510,8 +538,8 @@ export function HomePage() {
                     <ArrowRight
                       aria-hidden="true"
                       className={`w-5 h-5 mt-2 shrink-0 transition-transform duration-200 ${isActive
-                          ? 'text-[#D94E2A] translate-x-1'
-                          : 'text-[#2B2B27] group-hover:text-[#A19E97]'
+                        ? 'text-[#D94E2A] translate-x-1'
+                        : 'text-[#2B2B27] group-hover:text-[#A19E97]'
                         }`}
                     />
                   </button>
@@ -618,8 +646,8 @@ export function HomePage() {
                     onClick={() => setActivePartIndex(idx)}
                     aria-pressed={selected}
                     className={`text-left py-5 px-4 border-b border-[#2B2B27] transition-colors cursor-pointer flex items-start justify-between gap-4 ${selected
-                        ? 'bg-[#1B1B18] text-[#F3F1EC]'
-                        : 'hover:bg-[#1B1B18]/60 text-[#A19E97] hover:text-[#F3F1EC]'
+                      ? 'bg-[#1B1B18] text-[#F3F1EC]'
+                      : 'hover:bg-[#1B1B18]/60 text-[#A19E97] hover:text-[#F3F1EC]'
                       }`}
                   >
                     <div className="space-y-1">
@@ -671,9 +699,13 @@ export function HomePage() {
           </SectionReveal>
 
           {/* Editorial Photo Collage (Interactive Lightbox) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div
+            data-gsap="collage-grid"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+          >
             <button
               type="button"
+              data-gsap="collage-item"
               onClick={() => setCollageLightboxIndex(0)}
               aria-label={`Inspect ${WORKSHOP_COLLAGE[0].title} full screen`}
               className="lg:col-span-7 relative overflow-hidden bg-[#131311] border border-[#2B2B27] hover:border-[#D94E2A] transition-colors group text-left cursor-pointer"
@@ -694,6 +726,7 @@ export function HomePage() {
                 <button
                   key={item.title}
                   type="button"
+                  data-gsap="collage-item"
                   onClick={() => setCollageLightboxIndex(idx + 1)}
                   aria-label={`Inspect ${item.title} full screen`}
                   className="relative overflow-hidden bg-[#131311] border border-[#2B2B27] hover:border-[#D94E2A] transition-colors group text-left cursor-pointer"
@@ -1023,9 +1056,16 @@ export function HomePage() {
             </h2>
           </SectionReveal>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          <div
+            data-gsap="trust-grid"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10"
+          >
             {TRUST_PILLARS.map((pillar) => (
-              <div key={pillar.number} className="border-t border-[#2B2B27] pt-6 space-y-3">
+              <div
+                key={pillar.number}
+                data-gsap="trust-card"
+                className="border-t border-[#2B2B27] pt-6 space-y-3"
+              >
                 <span className="font-mono text-xs text-[#D94E2A] tabular-nums">
                   {pillar.number}
                 </span>
