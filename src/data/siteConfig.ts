@@ -36,7 +36,7 @@ export const SITE_CONFIG = {
  * Replace these paths with new real workshop photography as shoots are added.
  */
 export const MEDIA = {
-  heroMain: '/src/assets/images/build_cafe_tracker.jpg',
+  heroMain: '/src/assets/images/workshop_mechanic_wrench.jpg',
   beforeClassic: '/src/assets/images/before_vintage_rust.jpg',
   afterClassic: '/src/assets/images/after_classic_restored.jpg',
   cafeTracker: '/src/assets/images/hero_workshop_bike.jpg',

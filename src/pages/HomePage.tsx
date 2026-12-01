@@ -79,6 +79,7 @@ export function HomePage() {
   const [activePartIndex, setActivePartIndex] = useState<number>(0);
   const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
   const [collageLightboxIndex, setCollageLightboxIndex] = useState<number | null>(null);
+  const [heroVideoError, setHeroVideoError] = useState<boolean>(false);
 
   useEffect(() => {
     const root = pageRef.current;
@@ -93,21 +94,66 @@ export function HomePage() {
     }
 
     const ctx = gsap.context(() => {
-      gsap.from('[data-gsap="hero-item"]', {
-        y: 28,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.09,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+      const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+
+      heroTl
+        .from('[data-gsap="hero-img"]', {
+          scale: 1.08,
+          duration: 1.4,
+          ease: 'power3.out',
+          clearProps: 'transform',
+        })
+        .from(
+          '[data-gsap="hero-line"]',
+          {
+            yPercent: 105,
+            duration: 0.85,
+            stagger: 0.1,
+            clearProps: 'transform',
+          },
+          0.1
+        )
+        .from(
+          '[data-gsap="hero-item"]',
+          {
+            y: 22,
+            opacity: 0,
+            duration: 0.75,
+            stagger: 0.09,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+          },
+          0.25
+        );
+
+      gsap.to('[data-gsap="scroll-line"]', {
+        scaleY: 0.35,
+        opacity: 0.4,
+        transformOrigin: 'top center',
+        duration: 1.1,
+        repeat: -1,
+        yoyo: true,
+        ease: 'power1.inOut',
       });
 
       gsap.to('[data-gsap="hero-bg"]', {
-        yPercent: 10,
+        yPercent: 12,
         ease: 'none',
         scrollTrigger: {
           trigger: '[data-gsap="hero-section"]',
           start: 'top top',
+          end: 'bottom top',
+          scrub: true,
+        },
+      });
+
+      gsap.to('[data-gsap="hero-content"]', {
+        y: -28,
+        opacity: 0.35,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '[data-gsap="hero-section"]',
+          start: '20% top',
           end: 'bottom top',
           scrub: true,
         },
@@ -171,24 +217,48 @@ export function HomePage() {
         className="relative min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-end overflow-hidden"
       >
         <div data-gsap="hero-bg" className="absolute inset-0 overflow-hidden will-change-transform">
-          <SafeImage
-            src={MEDIA.heroMain}
-            alt="Custom motorcycle inside the Hariom Moto Works workshop with workbench and tools"
-            loading="eager"
-            className="w-full h-full object-cover object-center animate-hero-zoom"
+          {!heroVideoError ? (
+            <video
+              data-gsap="hero-img"
+              autoPlay
+              muted
+              loop
+              playsInline
+              poster={MEDIA.heroMain}
+              onError={() => setHeroVideoError(true)}
+              aria-hidden="true"
+              className="w-full h-full object-cover object-center lg:object-[65%_center] brightness-110 contrast-105"
+            >
+              <source
+                src="/videos/hero-workshop.mp4"
+                type="video/mp4"
+                onError={() => setHeroVideoError(true)}
+              />
+            </video>
+          ) : (
+            <SafeImage
+              data-gsap="hero-img"
+              src={MEDIA.heroMain}
+              alt="Custom motorcycle inside the Hariom Moto Works workshop with workbench and tools"
+              loading="eager"
+              className="w-full h-full object-cover object-center lg:object-[65%_center] brightness-110 contrast-105"
+            />
+          )}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A]/90 via-[#0B0B0A]/20 to-[#0B0B0A]/20"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0B0B0A] via-[#0B0B0A]/45 to-[#0B0B0A]/25"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0B0B0A]/85 via-[#0B0B0A]/35 to-transparent"
+            className="absolute inset-0 bg-gradient-to-r from-[#0B0B0A]/90 via-[#0B0B0A]/25 to-transparent"
           />
           <div aria-hidden="true" className="workshop-grain absolute inset-0 opacity-45" />
         </div>
 
-        <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-12 lg:pb-16">
+        <div
+          data-gsap="hero-content"
+          className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-12 lg:pb-16 flex items-end justify-between gap-8"
+        >
           <div className="max-w-3xl space-y-5">
             <p
               data-gsap="hero-item"
@@ -197,12 +267,17 @@ export function HomePage() {
               {SITE_CONFIG.heroKicker}
             </p>
 
-            <h1
-              data-gsap="hero-item"
-              className="font-display text-6xl sm:text-8xl lg:text-[112px] font-bold uppercase leading-[0.88] tracking-[0.01em] text-[#F3F1EC]"
-            >
-              BUILT FOR
-              <span className="block text-[#F3F1EC]">THE ROAD.</span>
+            <h1 className="font-display text-6xl sm:text-8xl lg:text-[112px] font-bold uppercase leading-[0.88] tracking-[0.01em] text-[#F3F1EC]">
+              <span className="block overflow-hidden">
+                <span data-gsap="hero-line" className="block">
+                  BUILT FOR
+                </span>
+              </span>
+              <span className="block overflow-hidden">
+                <span data-gsap="hero-line" className="block text-[#F3F1EC]">
+                  THE ROAD.
+                </span>
+              </span>
             </h1>
 
             <p
@@ -239,11 +314,31 @@ export function HomePage() {
               </Link>
             </div>
           </div>
+
+          <button
+            type="button"
+            data-gsap="hero-item"
+            onClick={() =>
+              document.getElementById('quick-services')?.scrollIntoView({ behavior: 'smooth' })
+            }
+            aria-label="Scroll to core services"
+            className="hidden md:flex flex-col items-center gap-3 pb-1 shrink-0 cursor-pointer group"
+          >
+            <span className="font-mono text-[10px] tracking-[0.26em] uppercase text-[#A19E97] group-hover:text-[#F3F1EC] transition-colors">
+              Scroll
+            </span>
+            <span
+              data-gsap="scroll-line"
+              aria-hidden="true"
+              className="w-[1px] h-10 bg-[#D94E2A] block"
+            />
+          </button>
         </div>
       </section>
 
       {/* 02 — QUICK SERVICE NAVIGATION STRIP (01 PARTS · 02 REPAIR · 03 RESTORATION · 04 BUILDS) */}
       <section
+        id="quick-services"
         data-gsap="quick-strip"
         aria-label="Core capabilities overview"
         className="bg-[#131311] border-y border-[#2B2B27]"
@@ -264,9 +359,8 @@ export function HomePage() {
                   {/* Animated mechanical accent bar on top */}
                   <span
                     aria-hidden="true"
-                    className={`absolute top-0 inset-x-0 h-[2px] bg-[#D94E2A] transition-transform duration-200 origin-left ${
-                      isHighlighted ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                    }`}
+                    className={`absolute top-0 inset-x-0 h-[2px] bg-[#D94E2A] transition-transform duration-200 origin-left ${isHighlighted ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
                   />
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-baseline gap-3">
@@ -332,19 +426,17 @@ export function HomePage() {
                   >
                     <div className="flex items-baseline gap-6 sm:gap-8">
                       <span
-                        className={`font-mono text-xs tabular-nums transition-colors ${
-                          isActive ? 'text-[#D94E2A]' : 'text-[#A19E97]'
-                        }`}
+                        className={`font-mono text-xs tabular-nums transition-colors ${isActive ? 'text-[#D94E2A]' : 'text-[#A19E97]'
+                          }`}
                       >
                         {service.number}
                       </span>
                       <div className="space-y-2">
                         <h3
-                          className={`font-display text-4xl sm:text-5xl font-bold leading-none transition-colors ${
-                            isActive
+                          className={`font-display text-4xl sm:text-5xl font-bold leading-none transition-colors ${isActive
                               ? 'text-[#F3F1EC]'
                               : 'text-[#F3F1EC]/55 group-hover:text-[#F3F1EC]'
-                          }`}
+                            }`}
                         >
                           {service.name}
                         </h3>
@@ -355,11 +447,10 @@ export function HomePage() {
                     </div>
                     <ArrowRight
                       aria-hidden="true"
-                      className={`w-5 h-5 mt-2 shrink-0 transition-transform duration-200 ${
-                        isActive
+                      className={`w-5 h-5 mt-2 shrink-0 transition-transform duration-200 ${isActive
                           ? 'text-[#D94E2A] translate-x-1'
                           : 'text-[#2B2B27] group-hover:text-[#A19E97]'
-                      }`}
+                        }`}
                     />
                   </button>
                 );
@@ -464,18 +555,16 @@ export function HomePage() {
                     onFocus={() => setActivePartIndex(idx)}
                     onClick={() => setActivePartIndex(idx)}
                     aria-pressed={selected}
-                    className={`text-left py-5 px-4 border-b border-[#2B2B27] transition-colors cursor-pointer flex items-start justify-between gap-4 ${
-                      selected
+                    className={`text-left py-5 px-4 border-b border-[#2B2B27] transition-colors cursor-pointer flex items-start justify-between gap-4 ${selected
                         ? 'bg-[#1B1B18] text-[#F3F1EC]'
                         : 'hover:bg-[#1B1B18]/60 text-[#A19E97] hover:text-[#F3F1EC]'
-                    }`}
+                      }`}
                   >
                     <div className="space-y-1">
                       <div className="flex items-baseline gap-3">
                         <span
-                          className={`font-mono text-xs tabular-nums ${
-                            selected ? 'text-[#D94E2A]' : 'text-[#A19E97]'
-                          }`}
+                          className={`font-mono text-xs tabular-nums ${selected ? 'text-[#D94E2A]' : 'text-[#A19E97]'
+                            }`}
                         >
                           {part.number}
                         </span>
@@ -599,7 +688,7 @@ export function HomePage() {
                     onClick={() =>
                       setCollageLightboxIndex(
                         (collageLightboxIndex - 1 + WORKSHOP_COLLAGE.length) %
-                          WORKSHOP_COLLAGE.length
+                        WORKSHOP_COLLAGE.length
                       )
                     }
                     aria-label="Previous workshop photo"
@@ -662,15 +751,13 @@ export function HomePage() {
                     type="button"
                     onClick={() => setActiveStepIndex(idx)}
                     aria-pressed={isSelected}
-                    className={`w-full h-full text-left py-8 lg:py-9 px-0 lg:px-5 first:lg:pl-0 transition-colors cursor-pointer relative group ${
-                      isSelected ? 'bg-[#1B1B18]/70 lg:px-5' : 'hover:bg-[#1B1B18]/35'
-                    }`}
+                    className={`w-full h-full text-left py-8 lg:py-9 px-0 lg:px-5 first:lg:pl-0 transition-colors cursor-pointer relative group ${isSelected ? 'bg-[#1B1B18]/70 lg:px-5' : 'hover:bg-[#1B1B18]/35'
+                      }`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`absolute top-0 inset-x-0 h-[2px] bg-[#D94E2A] transition-transform duration-300 origin-left ${
-                        isSelected ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-50'
-                      }`}
+                      className={`absolute top-0 inset-x-0 h-[2px] bg-[#D94E2A] transition-transform duration-300 origin-left ${isSelected ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-50'
+                        }`}
                     />
                     <div className="space-y-3 px-4 lg:px-0">
                       <span className="font-mono text-xs tracking-[0.18em] text-[#D94E2A] tabular-nums block">
@@ -802,9 +889,8 @@ export function HomePage() {
                   className="py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
                 >
                   <div
-                    className={`${
-                      isPortrait ? 'lg:col-span-6' : 'lg:col-span-7'
-                    } ${reversed ? 'lg:order-2' : 'lg:order-1'}`}
+                    className={`${isPortrait ? 'lg:col-span-6' : 'lg:col-span-7'
+                      } ${reversed ? 'lg:order-2' : 'lg:order-1'}`}
                   >
                     <Link
                       to={`/builds/${project.slug}`}
@@ -813,17 +899,15 @@ export function HomePage() {
                       <SafeImage
                         src={project.finalImage}
                         alt={`${project.title} — ${project.year} ${project.brand} ${project.model}`}
-                        className={`w-full ${
-                          isPortrait ? 'aspect-[4/5]' : 'aspect-[4/3]'
-                        } object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+                        className={`w-full ${isPortrait ? 'aspect-[4/5]' : 'aspect-[4/3]'
+                          } object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
                       />
                     </Link>
                   </div>
 
                   <div
-                    className={`${
-                      isPortrait ? 'lg:col-span-6' : 'lg:col-span-5'
-                    } ${reversed ? 'lg:order-1' : 'lg:order-2'} space-y-5`}
+                    className={`${isPortrait ? 'lg:col-span-6' : 'lg:col-span-5'
+                      } ${reversed ? 'lg:order-1' : 'lg:order-2'} space-y-5`}
                   >
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.16em]">
                       <span className="text-[#B83A1A] font-medium">PROJECT {project.number}</span>

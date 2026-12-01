@@ -3,22 +3,43 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { RouterProvider, useRouter } from './components/RouterContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { QuickContactDock } from './components/QuickContactDock';
 import { HomePage } from './pages/HomePage';
-import { AboutPage } from './pages/AboutPage';
-import { BuildsPage } from './pages/BuildsPage';
-import { BuildDetailPage } from './pages/BuildDetailPage';
-import { ServicesPage } from './pages/ServicesPage';
-import { PartsPage } from './pages/PartsPage';
-import { WorkshopPage } from './pages/WorkshopPage';
-import { ProcessPage } from './pages/ProcessPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { ContactPage } from './pages/ContactPage';
-import { EnquirePage } from './pages/EnquirePage';
+
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const BuildsPage = lazy(() =>
+  import('./pages/BuildsPage').then((m) => ({ default: m.BuildsPage }))
+);
+const BuildDetailPage = lazy(() =>
+  import('./pages/BuildDetailPage').then((m) => ({ default: m.BuildDetailPage }))
+);
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const PartsPage = lazy(() =>
+  import('./pages/PartsPage').then((m) => ({ default: m.PartsPage }))
+);
+const WorkshopPage = lazy(() =>
+  import('./pages/WorkshopPage').then((m) => ({ default: m.WorkshopPage }))
+);
+const ProcessPage = lazy(() =>
+  import('./pages/ProcessPage').then((m) => ({ default: m.ProcessPage }))
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const EnquirePage = lazy(() =>
+  import('./pages/EnquirePage').then((m) => ({ default: m.EnquirePage }))
+);
 
 function PageView() {
   const { route } = useRouter();
@@ -61,7 +82,15 @@ export default function App() {
         </a>
         <Navbar />
         <main id="main-content" className="flex-1">
-          <PageView />
+          <Suspense
+            fallback={
+              <div className="min-h-[60vh] flex items-center justify-center font-mono text-xs uppercase tracking-[0.2em] text-[#A19E97]">
+                Loading...
+              </div>
+            }
+          >
+            <PageView />
+          </Suspense>
         </main>
         <Footer />
         <QuickContactDock />

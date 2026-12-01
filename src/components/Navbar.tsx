@@ -38,25 +38,41 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${
-          scrolled || !isHeroOverlayPage
+        className={`fixed top-0 inset-x-0 z-40 transition-colors duration-200 ${scrolled || !isHeroOverlayPage
             ? 'bg-[#0B0B0A]/95 backdrop-blur-md border-b border-[#2B2B27]'
             : 'bg-gradient-to-b from-black/85 via-black/45 to-transparent border-b border-transparent'
-        }`}
+          }`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 lg:h-[74px] flex items-center justify-between gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-[68px] lg:h-[78px] flex items-center justify-between gap-8">
+          {/* Zone 1: Stacked Brand Lockup */}
           <Link
             to="/"
-            className="inline-flex items-center gap-3 font-display text-xl sm:text-2xl lg:text-[26px] font-bold tracking-[0.12em] uppercase text-[#F3F1EC] hover:text-[#D94E2A] transition-colors whitespace-nowrap shrink-0"
+            className="group inline-flex items-center gap-3.5 text-[#F3F1EC] whitespace-nowrap shrink-0 py-1"
           >
             <img
               src="/logos/hariom-icon.png"
               alt=""
               aria-hidden="true"
-              className="w-9 h-9 lg:w-10 lg:h-10 shrink-0 object-contain"
+              className="w-11 h-11 lg:w-12 lg:h-12 shrink-0 object-contain"
             />
-            <span>{SITE_CONFIG.brandName}</span>
+            <span className="inline-flex flex-col">
+              <span className="flex items-baseline gap-2">
+                <span className="font-display text-2xl sm:text-[28px] font-bold tracking-[0.1em] leading-none uppercase group-hover:text-[#D94E2A] transition-colors">
+                  HARIOM
+                </span>
+                <span className="font-display text-sm sm:text-[15px] font-semibold tracking-[0.14em] leading-none uppercase text-[#F3F1EC]/90">
+                  MOTO WORKS
+                </span>
+              </span>
+              <span aria-hidden="true" className="w-full h-[1px] bg-[#D94E2A]/85 my-1" />
+              <span className="w-full flex items-center justify-between font-mono text-[8.5px] sm:text-[9px] tracking-[0.12em] uppercase text-[#A19E97] leading-none">
+                <span>PARTS</span>
+                <span aria-hidden="true">·</span>
+                <span>REPAIR</span>
+                <span aria-hidden="true">·</span>
+                <span>MOTORCYCLES</span>
+              </span>
+            </span>
           </Link>
 
           {/* Zone 2: Minimal Desktop Navigation Links */}
@@ -69,28 +85,26 @@ export function Navbar() {
                 item.path === '/'
                   ? currentPath === '/'
                   : currentPath === item.path ||
-                    currentPath.startsWith(`${item.path}/`) ||
-                    (item.path === '/workshop' &&
-                      (currentPath === '/gallery' || currentPath === '/process'));
+                  currentPath.startsWith(`${item.path}/`) ||
+                  (item.path === '/workshop' &&
+                    (currentPath === '/gallery' || currentPath === '/process'));
               return (
                 <Link
                   key={item.path}
                   to={item.path}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 ${
-                    active
+                  className={`relative py-1.5 transition-colors whitespace-nowrap shrink-0 ${active
                       ? 'text-[#F3F1EC]'
                       : scrolled || !isHeroOverlayPage
                         ? 'text-[#A19E97] hover:text-[#F3F1EC]'
                         : 'text-[#F3F1EC]/85 hover:text-[#F3F1EC]'
-                  }`}
+                    }`}
                 >
                   {item.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#D94E2A] transition-transform duration-200 origin-left ${
-                      active ? 'scale-x-100' : 'scale-x-0'
-                    }`}
+                    className={`absolute inset-x-0 -bottom-0.5 h-[2px] bg-[#D94E2A] transition-transform duration-200 origin-left ${active ? 'scale-x-100' : 'scale-x-0'
+                      }`}
                   />
                 </Link>
               );
@@ -133,15 +147,32 @@ export function Navbar() {
             <Link
               to="/"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center gap-2.5 font-display text-xl font-bold tracking-[0.12em] uppercase text-[#F3F1EC]"
+              className="inline-flex items-center gap-3 text-[#F3F1EC]"
             >
               <img
                 src="/logos/hariom-icon.png"
                 alt=""
                 aria-hidden="true"
-                className="w-8 h-8 shrink-0 object-contain"
+                className="w-10 h-10 shrink-0 object-contain"
               />
-              <span>{SITE_CONFIG.brandName}</span>
+              <span className="inline-flex flex-col">
+                <span className="flex items-baseline gap-2">
+                  <span className="font-display text-2xl font-bold tracking-[0.1em] leading-none uppercase">
+                    HARIOM
+                  </span>
+                  <span className="font-display text-sm font-semibold tracking-[0.14em] leading-none uppercase text-[#F3F1EC]/90">
+                    MOTO WORKS
+                  </span>
+                </span>
+                <span aria-hidden="true" className="w-full h-[1px] bg-[#D94E2A]/85 my-1" />
+                <span className="w-full flex items-center justify-between font-mono text-[8.5px] tracking-[0.12em] uppercase text-[#A19E97] leading-none">
+                  <span>PARTS</span>
+                  <span aria-hidden="true">·</span>
+                  <span>REPAIR</span>
+                  <span aria-hidden="true">·</span>
+                  <span>MOTORCYCLES</span>
+                </span>
+              </span>
             </Link>
             <button
               type="button"
@@ -159,9 +190,9 @@ export function Navbar() {
                 item.path === '/'
                   ? currentPath === '/'
                   : currentPath === item.path ||
-                    currentPath.startsWith(`${item.path}/`) ||
-                    (item.path === '/workshop' &&
-                      (currentPath === '/gallery' || currentPath === '/process'));
+                  currentPath.startsWith(`${item.path}/`) ||
+                  (item.path === '/workshop' &&
+                    (currentPath === '/gallery' || currentPath === '/process'));
               return (
                 <Link
                   key={item.path}
@@ -170,9 +201,8 @@ export function Navbar() {
                   className="py-4 flex items-baseline justify-between group"
                 >
                   <span
-                    className={`font-display text-4xl font-semibold tracking-[0.02em] transition-colors ${
-                      active ? 'text-[#D94E2A]' : 'text-[#F3F1EC] group-hover:text-[#D94E2A]'
-                    }`}
+                    className={`font-display text-4xl font-semibold tracking-[0.02em] transition-colors ${active ? 'text-[#D94E2A]' : 'text-[#F3F1EC] group-hover:text-[#D94E2A]'
+                      }`}
                   >
                     {item.label}
                   </span>
