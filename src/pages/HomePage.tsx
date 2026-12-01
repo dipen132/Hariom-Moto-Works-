@@ -97,12 +97,26 @@ export function HomePage() {
       const heroTl = gsap.timeline({ defaults: { ease: 'power4.out' } });
 
       heroTl
-        .from('[data-gsap="hero-img"]', {
-          scale: 1.08,
-          duration: 1.4,
-          ease: 'power3.out',
-          clearProps: 'transform',
-        })
+        .fromTo(
+          '[data-gsap="hero-img"]',
+          { scale: 1.1 },
+          {
+            scale: 1.03,
+            duration: 1.4,
+            ease: 'power3.out',
+          }
+        )
+        .from(
+          '[data-gsap="hero-rule"]',
+          {
+            scaleX: 0,
+            transformOrigin: 'left center',
+            duration: 0.65,
+            ease: 'power3.out',
+            clearProps: 'transform',
+          },
+          0.15
+        )
         .from(
           '[data-gsap="hero-line"]',
           {
@@ -138,6 +152,8 @@ export function HomePage() {
 
       gsap.to('[data-gsap="hero-bg"]', {
         yPercent: 12,
+        scale: 1.05,
+        opacity: 0.45,
         ease: 'none',
         scrollTrigger: {
           trigger: '[data-gsap="hero-section"]',
@@ -175,6 +191,47 @@ export function HomePage() {
     }, pageRef);
 
     return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root) return;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(pointer: fine)').matches;
+
+    if (prefersReduced || !finePointer) return;
+
+    const heroSection = root.querySelector<HTMLElement>('[data-gsap="hero-section"]');
+    const heroImg = root.querySelector<HTMLElement>('[data-gsap="hero-img"]');
+    if (!heroSection || !heroImg) return;
+
+    const xTo = gsap.quickTo(heroImg, 'x', { duration: 0.8, ease: 'power3.out' });
+    const yTo = gsap.quickTo(heroImg, 'y', { duration: 0.8, ease: 'power3.out' });
+
+    const onMove = (e: MouseEvent) => {
+      const rect = heroSection.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width - 0.5;
+      const relY = (e.clientY - rect.top) / rect.height - 0.5;
+      xTo(relX * -16);
+      yTo(relY * -12);
+    };
+
+    const onLeave = () => {
+      xTo(0);
+      yTo(0);
+    };
+
+    heroSection.addEventListener('mousemove', onMove);
+    heroSection.addEventListener('mouseleave', onLeave);
+    return () => {
+      heroSection.removeEventListener('mousemove', onMove);
+      heroSection.removeEventListener('mouseleave', onLeave);
+    };
   }, []);
 
   useEffect(() => {
@@ -262,9 +319,14 @@ export function HomePage() {
           <div className="max-w-3xl space-y-5">
             <p
               data-gsap="hero-item"
-              className="font-mono text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#D94E2A]"
+              className="flex items-center gap-3 font-mono text-[11px] sm:text-xs tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#D94E2A]"
             >
-              {SITE_CONFIG.heroKicker}
+              <span
+                data-gsap="hero-rule"
+                aria-hidden="true"
+                className="w-8 h-[1px] bg-[#D94E2A] shrink-0"
+              />
+              <span>{SITE_CONFIG.heroKicker}</span>
             </p>
 
             <h1 className="font-display text-6xl sm:text-8xl lg:text-[112px] font-bold uppercase leading-[0.88] tracking-[0.01em] text-[#F3F1EC]">
